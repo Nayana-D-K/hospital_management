@@ -158,18 +158,62 @@ document.getElementById('symptom-input').addEventListener('input', function() {
     statusLabel.innerText = "Processing Text...";
     statusLabel.className = "text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded animate-pulse";
 
-    // Dataset Feature Mapping Sets
+    // Ultimate Expanded Dataset Feature Mapping Sets (Comprehensive Medical Vocabulary)
     const dictionary = {
-        1: { name: 'Cardiology', keywords: ['chest pain', 'heart', 'heartbeat', 'angina', 'palpitations', 'stroke', 'cardiac', 'left arm'], risk: 'Critical' },
-        2: { name: 'Orthopedics', keywords: ['bone', 'fracture', 'joint', 'knee', 'back pain', 'spine', 'muscle strain', 'ligament'], risk: 'Moderate' },
-        3: { name: 'Neurology', keywords: ['headache', 'migraine', 'seizure', 'paralysis', 'numbness', 'dizzy', 'brain', 'tremor'], risk: 'High' },
-        4: { name: 'General Medicine', keywords: ['fever', 'cough', 'cold', 'stomach ache', 'vomiting', 'flu', 'weakness', 'infection'], risk: 'Low' },
-        5: { name: 'Pediatrics', keywords: ['child', 'baby', 'infant', 'pediatric', 'vaccination', 'crying', 'teething'], risk: 'Low' }
+        1: { 
+            name: 'Cardiology', 
+            keywords: [
+                'chest pain', 'heart', 'heartbeat', 'angina', 'palpitations', 'stroke', 'cardiac', 'left arm', 
+                'shortness of breath', 'breathing difficulty', 'high blood pressure', 'bp', 'dizziness while walking',
+                'chest tightness', 'heavy chest', 'clogged artery', 'cholesterol', 'heart attack', 'irregular pulse',
+                'valve issue', 'hypertension', 'ecg abnormal', 'cardio', 'sweating and chest pain'
+            ], 
+            risk: 'Critical' 
+        },
+        2: { 
+            name: 'Orthopedics', 
+            keywords: [
+                'bone', 'fracture', 'joint', 'knee', 'back pain', 'spine', 'muscle strain', 'ligament', 'ankle', 
+                'shoulder pain', 'arthritis', 'neck pain', 'sprain', 'swelling in leg', 'slip disc', 'bone crack',
+                'knee pain', 'hip pain', 'backache', 'disc prolapse', 'muscle tear', 'wrist pain', 'gout',
+                'sciatica', 'heel pain', 'frozen shoulder', 'bone density', 'ligament tear', 'acl'
+            ], 
+            risk: 'Moderate' 
+        },
+        3: { 
+            name: 'Neurology', 
+            keywords: [
+                'headache', 'migraine', 'seizure', 'paralysis', 'numbness', 'dizzy', 'brain', 'tremor', 'fainting', 
+                'memory loss', 'slurred speech', 'fits', 'nerve pain', 'tingling', 'severe headache', 'body shaking',
+                'loss of balance', 'vertigo', 'brain stroke', 'facial palsy', 'sciatica nerve', 'sharp nerve pain',
+                'confusion', 'blackout', 'epilepsy', 'muscle weakness one side'
+            ], 
+            risk: 'High' 
+        },
+        4: { 
+            name: 'General Medicine', 
+            keywords: [
+                'fever', 'cough', 'cold', 'stomach ache', 'vomiting', 'flu', 'weakness', 'infection', 'ear pain', 
+                'earache', 'throat infection', 'head cold', 'loose motion', 'diarrhea', 'allergy', 'headache and fever', 
+                'body pain', 'stomach pain', 'acidity', 'gastric', 'food poisoning', 'sore throat', 'tonsils',
+                'body ache', 'fatigue', 'loose stool', 'indigestion', 'nausea', 'coughing with phlegm', 'runny nose',
+                'urinary infection', 'burning urination', 'uti', 'skin rash', 'itching', 'diabetes checking', 'sugar'
+            ], 
+            risk: 'Low' 
+        },
+        5: { 
+            name: 'Pediatrics', 
+            keywords: [
+                'child', 'baby', 'infant', 'pediatric', 'vaccination', 'crying', 'teething', 'child fever', 
+                'newborn', 'toddler', 'kids cold', 'chickenpox', 'measles', 'baby rash', 'child cough',
+                'pediatrician', 'kid stomach pain', 'infant vomiting', 'bedwetting', 'neonatal', 'vaccine schedule'
+            ], 
+            risk: 'Low' 
+        }
     };
 
     let predictedId = null;
     let maxMatches = 0;
-    let urgentAlert = false;
 
     // Run Unsupervised Feature Matching Loop
     for (const [id, data] of Object.entries(dictionary)) {
@@ -177,9 +221,6 @@ document.getElementById('symptom-input').addEventListener('input', function() {
         data.keywords.forEach(keyword => {
             if (text.includes(keyword)) {
                 matchCount++;
-                if (data.risk === 'Critical' || data.risk === 'High') {
-                    urgentAlert = true;
-                }
             }
         });
 
